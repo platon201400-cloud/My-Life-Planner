@@ -1,157 +1,125 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101522">
-  <meta name="description" content="Учёба, тренировки и турниры Fortnite">
-  <link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1426">
+  <meta name="description" content="My Life Planner — school schedule and Fortnite training">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
   <title>MY LIFE PLANNER</title>
-  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-  <header class="header">
-    <div>
-      <div class="logo">MY LIFE <span>PLANNER</span></div>
-      <div class="muted" id="todayDate"></div>
-      <div class="muted">Мой планировщик</div>
-    </div>
-    <button class="icon-button" type="button" data-page="settings">⚙</button>
-  </header>
-
-  <nav class="navigation">
-    <button class="nav-button active" type="button" data-page="home">Главная</button>
-    <button class="nav-button" type="button" data-page="schedule">Расписание</button>
-    <button class="nav-button" type="button" data-page="fortnite">Fortnite</button>
-    <button class="nav-button" type="button" data-page="settings">Настройки</button>
-  </nav>
-
-  <main>
-    <section id="home" class="page">
-      <div class="grid">
-        <article class="card">
-          <div class="card-heading">СЕЙЧАС</div>
-          <div class="clock" id="clock">--:--:--</div>
-          <h2 id="dayName">Сегодня</h2>
-          <p id="nextEvent" class="muted">Загрузка расписания...</p>
-        </article>
-
-        <article class="card">
-          <div class="card-heading">РАСПИСАНИЕ НА СЕГОДНЯ</div>
-          <div id="homeSchedule"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-heading">FORTNITE TRAINING</div>
-          <h2>Твоя тренировка</h2>
-          <div id="homeTasks"></div>
-          <button class="secondary full" type="button" data-page="fortnite">
-            Открыть тренировки
-          </button>
-        </article>
-
-        <article class="card">
-          <div class="card-heading">TOURNAMENTS · EU</div>
-          <h2>Турниры Fortnite</h2>
-          <div id="tournamentStatus" class="muted">Загрузка турниров...</div>
-          <div id="tournamentList"></div>
-          <button class="secondary full" id="refreshTournaments" type="button">
-            Обновить турниры
-          </button>
-        </article>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PERSONAL ORGANIZER</div>
+        <h1>MY LIFE <span>PLANNER</span></h1>
       </div>
-    </section>
+      <div class="clock-wrap"><strong id="clock">00:00</strong><small id="todayDate">--</small></div>
+    </header>
 
-    <section id="schedule" class="page hidden">
-      <article class="card">
-        <div class="card-heading">MY WEEK</div>
-        <h2>Недельное расписание</h2>
-        <div id="dayButtons" class="day-buttons"></div>
-        <div id="selectedSchedule"></div>
-      </article>
-    </section>
+    <main>
+      <section class="page active" id="home">
+        <div class="hero glass">
+          <div class="eyebrow" data-i18n="yourDay">ТВІЙ ДЕНЬ</div>
+          <h2 id="greeting">MY DAY</h2>
+          <p id="heroDate">Your plan, in one place.</p>
+          <button class="primary" data-go="schedule" data-i18n="openSchedule">Відкрити розклад</button>
+        </div>
 
-    <section id="fortnite" class="page hidden">
-      <div class="grid">
-        <article class="card">
-          <div class="card-heading">DAILY TRAINING</div>
-          <h2>Тренировочный план</h2>
-          <p class="muted">Отмечай задания по мере выполнения.</p>
-          <div id="trainingTasks"></div>
-          <button class="secondary" id="resetTasks" type="button">
-            Сбросить отметки
-          </button>
-        </article>
+        <div class="section-title"><span data-i18n="overview">ОГЛЯД</span><span class="live-dot"></span></div>
+        <div class="quick-grid">
+          <button class="quick-card glass" data-go="schedule"><span class="quick-icon">▦</span><b data-i18n="school">Школа</b><small data-i18n="schoolSub">Уроки та репетитори</small><span class="card-arrow">↗</span></button>
+          <button class="quick-card glass" data-go="fortnite"><span class="quick-icon">🎮</span><b>FORTNITE</b><small>DAILY TRAINING</small><span class="card-arrow">↗</span></button>
+        </div>
 
-        <article class="card">
-          <div class="card-heading">WEEK PLAN</div>
-          <h2>Тренировки</h2>
-          <div class="schedule-item">
-            <span>Понедельник</span><b>16:00–18:00</b>
-          </div>
-          <div class="schedule-item">
-            <span>Пятница</span><b>16:00–18:00</b>
-          </div>
-        </article>
-      </div>
-    </section>
+        <section class="glass panel">
+          <div class="panel-head"><h3 data-i18n="todaySchedule">Сьогоднішній розклад</h3><button class="text-button" data-go="schedule" data-i18n="all">Усі</button></div>
+          <div id="homeSchedule" class="event-list"></div>
+        </section>
 
-    <section id="settings" class="page hidden">
-      <article class="card">
-        <div class="card-heading">PERSONALIZATION</div>
-        <h2>Внешний вид</h2>
+        <section class="glass panel">
+          <div class="panel-head"><h3 data-i18n="dailyProgress">Daily progress</h3><strong id="homeProgress">0%</strong></div>
+          <div class="progress-track"><div id="homeProgressBar"></div></div>
+          <p class="muted" id="homeProgressText">0 / 6 completed</p>
+          <button class="secondary full" data-go="fortnite" data-i18n="openTraining">Open Fortnite training</button>
+        </section>
 
-        <label for="accent">Цвет акцента</label>
-        <input type="color" id="accent" value="#8b7cff">
+        <section class="glass panel">
+          <div class="panel-head"><h3 data-i18n="nextTournament">Next tournament</h3><button class="text-button" data-go="fortnite">FORTNITE ↗</button></div>
+          <div id="homeTournament" class="muted">Loading tournaments…</div>
+        </section>
+      </section>
 
-        <label for="fontChoice">Шрифт</label>
-        <select id="fontChoice">
-          <option value="Arial, sans-serif">Arial</option>
-          <option value="Verdana, sans-serif">Verdana</option>
-          <option value="Georgia, serif">Georgia</option>
-          <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
-        </select>
+      <section class="page" id="schedule">
+        <div class="page-heading"><div class="eyebrow" data-i18n="schoolWeek">SCHOOL WEEK</div><h2 data-i18n="schedule">Розклад</h2><p class="muted" data-i18n="scheduleHint">Обери день, щоб переглянути заняття.</p></div>
+        <div id="dayButtons" class="day-strip"></div>
+        <div class="glass panel"><div class="panel-head"><h3 id="selectedDayTitle">Monday</h3><span class="pill" data-i18n="kyivTime">KYIV TIME</span></div><div id="selectedSchedule" class="event-list"></div></div>
+        <div class="glass panel"><h3 data-i18n="schoolNote">School schedule</h3><p class="muted" data-i18n="schoolNoteText">Physical education is shown as a regular school lesson. Fortnite training is in its own section.</p></div>
+      </section>
 
-        <label for="backgroundFile">Фоновое изображение</label>
-        <input type="file" id="backgroundFile" accept="image/*">
+      <section class="page" id="fortnite">
+        <div class="page-heading"><div class="eyebrow">PERSONAL GAMING ZONE</div><h2>FORTNITE TRAINING</h2><p class="muted">YOUR DAILY PRACTICE · EVERY DAY</p></div>
+        <div class="glass panel">
+          <div class="panel-head"><h3>DAILY CHECKLIST</h3><span class="pill">RESET DAILY</span></div>
+          <div id="trainingTasks" class="task-list"></div>
+          <div class="progress-track"><div id="trainingProgressBar"></div></div>
+          <p class="muted" id="trainingProgressText">0 / 6 completed today</p>
+          <button class="secondary full" id="resetTraining">Reset today's checklist</button>
+        </div>
+        <div class="glass panel">
+          <h3>WEEKLY GOAL</h3>
+          <textarea id="weeklyGoal" placeholder="My goal for this week…"></textarea>
+          <button class="primary full" id="saveGoal">Save goal</button>
+          <p class="muted" id="goalStatus" aria-live="polite"></p>
+        </div>
+        <div class="glass panel">
+          <div class="panel-head"><h3>EUROPE · TOURNAMENTS</h3><span class="pill">EU</span></div>
+          <p class="muted">Upcoming Europe tournaments. Ranked Cups are excluded. Times are shown in Kyiv time.</p>
+          <div id="tournamentStatus" class="api-status">Connecting to tournament calendar…</div>
+          <button class="secondary full" id="refreshTournaments">Refresh tournaments</button>
+          <div id="tournamentList" class="tournament-list"></div>
+          <small class="muted" id="tournamentUpdated"></small>
+        </div>
+      </section>
 
-        <button class="secondary" id="removeBackground" type="button">
-          Убрать фон
-        </button>
+      <section class="page" id="settings">
+        <div class="page-heading"><div class="eyebrow">PERSONALIZATION</div><h2 data-i18n="settings">Налаштування</h2></div>
+        <div class="glass panel">
+          <h3 data-i18n="language">Мова інтерфейсу</h3>
+          <select id="languageChoice" aria-label="Language">
+            <option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option>
+          </select>
+        </div>
+        <div class="glass panel">
+          <h3 data-i18n="appearance">Appearance</h3>
+          <label class="setting-label" for="fontChoice" data-i18n="font">Шрифт</label>
+          <select id="fontChoice"><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="Georgia, serif">Georgia</option><option value="Tahoma, sans-serif">Tahoma</option><option value="'Trebuchet MS', sans-serif">Trebuchet MS</option></select>
+          <label class="setting-label" for="accent" data-i18n="accent">Accent color</label>
+          <input id="accent" type="color" value="#63c8ff">
+          <label class="setting-label" for="backgroundFile" data-i18n="background">Custom background</label>
+          <input id="backgroundFile" type="file" accept="image/*">
+          <button class="secondary full" id="removeBackground" data-i18n="removeBackground">Remove custom background</button>
+        </div>
+        <div class="glass panel">
+          <h3 data-i18n="reminders">Reminders</h3>
+          <label class="setting-label" for="departure" data-i18n="leaveTime">Час виходу до школи</label>
+          <input id="departure" type="time">
+          <button class="secondary full" id="saveDeparture" data-i18n="save">Зберегти</button>
+          <button class="secondary full" id="enableNotifications" data-i18n="enableNotifications">Увімкнути сповіщення</button>
+          <p class="muted" id="notificationStatus"></p>
+        </div>
+      </section>
+    </main>
 
-        <hr>
-
-        <div class="card-heading">REMINDERS</div>
-        <h2>Уведомления</h2>
-        <p class="muted">
-          Уроки — за 3 минуты. Репетиторы — за 20 минут.
-          Выход в школу — за 20 минут. Fortnite — за 10 минут.
-        </p>
-
-        <label for="departure">Во сколько выходишь из дома</label>
-        <input type="time" id="departure">
-
-        <button id="saveDeparture" type="button">
-          Сохранить время выхода
-        </button>
-
-        <button class="secondary" id="enableNotifications" type="button">
-          Разрешить уведомления
-        </button>
-
-        <p class="muted" id="notificationStatus"></p>
-        <p class="small muted">
-          В этой версии напоминания проверяются, пока сайт открыт.
-          Для уведомлений при закрытом сайте потребуется отдельная настройка.
-        </p>
-      </article>
-    </section>
-  </main>
-
-  <footer>MY LIFE PLANNER · STUDY · TRAIN · IMPROVE</footer>
-</div>
-
-<script src="app.js"></script>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-page="home"><span>⌂</span><small data-i18n="home">Головна</small></button>
+      <button class="nav-button" data-page="schedule"><span>▦</span><small data-i18n="schedule">Розклад</small></button>
+      <button class="nav-button" data-page="fortnite"><span>🎮</span><small>FORTNITE</small></button>
+      <button class="nav-button" data-page="settings"><span>⚙</span><small data-i18n="settings">Налаштування</small></button>
+    </nav>
+  </div>
+  <script src="./app.js"></script>
 </body>
 </html>
