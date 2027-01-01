@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Учёба, тренировки и турниры Fortnite">
+  <link rel="manifest" href="manifest.json">
+  <title>MY LIFE PLANNER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div>
+      <div class="logo">MY LIFE <span>PLANNER</span></div>
+      <div class="muted" id="todayDate"></div>
+      <div class="muted">Мой планировщик</div>
+    </div>
+    <button class="icon-button" type="button" data-page="settings">⚙</button>
+  </header>
+
+  <nav class="navigation">
+    <button class="nav-button active" type="button" data-page="home">Главная</button>
+    <button class="nav-button" type="button" data-page="schedule">Расписание</button>
+    <button class="nav-button" type="button" data-page="fortnite">Fortnite</button>
+    <button class="nav-button" type="button" data-page="settings">Настройки</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page">
+      <div class="grid">
+        <article class="card">
+          <div class="card-heading">СЕЙЧАС</div>
+          <div class="clock" id="clock">--:--:--</div>
+          <h2 id="dayName">Сегодня</h2>
+          <p id="nextEvent" class="muted">Загрузка расписания...</p>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">РАСПИСАНИЕ НА СЕГОДНЯ</div>
+          <div id="homeSchedule"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">FORTNITE TRAINING</div>
+          <h2>Твоя тренировка</h2>
+          <div id="homeTasks"></div>
+          <button class="secondary full" type="button" data-page="fortnite">
+            Открыть тренировки
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">TOURNAMENTS · EU</div>
+          <h2>Турниры Fortnite</h2>
+          <div id="tournamentStatus" class="muted">Загрузка турниров...</div>
+          <div id="tournamentList"></div>
+          <button class="secondary full" id="refreshTournaments" type="button">
+            Обновить турниры
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule" class="page hidden">
+      <article class="card">
+        <div class="card-heading">MY WEEK</div>
+        <h2>Недельное расписание</h2>
+        <div id="dayButtons" class="day-buttons"></div>
+        <div id="selectedSchedule"></div>
+      </article>
+    </section>
+
+    <section id="fortnite" class="page hidden">
+      <div class="grid">
+        <article class="card">
+          <div class="card-heading">DAILY TRAINING</div>
+          <h2>Тренировочный план</h2>
+          <p class="muted">Отмечай задания по мере выполнения.</p>
+          <div id="trainingTasks"></div>
+          <button class="secondary" id="resetTasks" type="button">
+            Сбросить отметки
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">WEEK PLAN</div>
+          <h2>Тренировки</h2>
+          <div class="schedule-item">
+            <span>Понедельник</span><b>16:00–18:00</b>
+          </div>
+          <div class="schedule-item">
+            <span>Пятница</span><b>16:00–18:00</b>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="settings" class="page hidden">
+      <article class="card">
+        <div class="card-heading">PERSONALIZATION</div>
+        <h2>Внешний вид</h2>
+
+        <label for="accent">Цвет акцента</label>
+        <input type="color" id="accent" value="#8b7cff">
+
+        <label for="fontChoice">Шрифт</label>
+        <select id="fontChoice">
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Verdana, sans-serif">Verdana</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+        </select>
+
+        <label for="backgroundFile">Фоновое изображение</label>
+        <input type="file" id="backgroundFile" accept="image/*">
+
+        <button class="secondary" id="removeBackground" type="button">
+          Убрать фон
+        </button>
+
+        <hr>
+
+        <div class="card-heading">REMINDERS</div>
+        <h2>Уведомления</h2>
+        <p class="muted">
+          Уроки — за 3 минуты. Репетиторы — за 20 минут.
+          Выход в школу — за 20 минут. Fortnite — за 10 минут.
+        </p>
+
+        <label for="departure">Во сколько выходишь из дома</label>
+        <input type="time" id="departure">
+
+        <button id="saveDeparture" type="button">
+          Сохранить время выхода
+        </button>
+
+        <button class="secondary" id="enableNotifications" type="button">
+          Разрешить уведомления
+        </button>
+
+        <p class="muted" id="notificationStatus"></p>
+        <p class="small muted">
+          В этой версии напоминания проверяются, пока сайт открыт.
+          Для уведомлений при закрытом сайте потребуется отдельная настройка.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>MY LIFE PLANNER · STUDY · TRAIN · IMPROVE</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

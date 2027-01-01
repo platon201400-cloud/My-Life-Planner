@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "MY LIFE PLANNER",
+  "short_name": "MY PLANNER",
+  "description": "School schedule and Fortnite tournament planner",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
+  "theme_color": "#101827"
+}
