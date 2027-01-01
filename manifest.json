@@ -1,13 +1,1 @@
-{
-  "id": "./",
-  "name": "MY LIFE PLANNER",
-  "short_name": "MY PLANNER",
-  "description": "School schedule and Fortnite daily training planner",
-  "lang": "uk",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#091426",
-  "theme_color": "#091426"
-}
+
